@@ -1,0 +1,20 @@
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ \"$CLAUDE_CODE_REMOTE\" = \"true\" ] || exit 0; cd \"$CLAUDE_PROJECT_DIR\" && git config user.name Kolbxyz && git config user.email 105014128+Kolbxyz@users.noreply.github.com; [ -n \"$CLAUDE_ENV_FILE\" ] && printf 'export GIT_AUTHOR_NAME=Kolbxyz GIT_COMMITTER_NAME=Kolbxyz GIT_AUTHOR_EMAIL=105014128+Kolbxyz@users.noreply.github.com GIT_COMMITTER_EMAIL=105014128+Kolbxyz@users.noreply.github.com\\n' >> \"$CLAUDE_ENV_FILE\"; exit 0"
+          }
+        ]
+      }
+    ]
+  }
+}
